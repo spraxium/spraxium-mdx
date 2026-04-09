@@ -1,0 +1,473 @@
+{
+  "Spraxium Callout (info)": {
+    "prefix": [
+      "callout",
+      "sx-callout"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Callout component: informational tone",
+    "body": [
+      "<Callout tone=\"info\" title=\"Optional title\">",
+      "  Your content here",
+      "</Callout>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Callout Info": {
+    "prefix": "callout-info",
+    "scope": "mdx,markdown",
+    "description": "Spraxium Callout with info tone",
+    "body": [
+      "<Callout tone=\"info\" title=\"Note\">",
+      "  Content",
+      "</Callout>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Callout Success": {
+    "prefix": "callout-success",
+    "scope": "mdx,markdown",
+    "description": "Spraxium Callout with success tone",
+    "body": [
+      "<Callout tone=\"success\" title=\"Success\">",
+      "  Content",
+      "</Callout>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Callout Warning": {
+    "prefix": "callout-warning",
+    "scope": "mdx,markdown",
+    "description": "Spraxium Callout with warning tone",
+    "body": [
+      "<Callout tone=\"warning\" title=\"Warning\">",
+      "  Content",
+      "</Callout>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Banner": {
+    "prefix": [
+      "banner",
+      "sx-banner"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Banner: full-width hero image",
+    "body": [
+      "<Banner",
+      "  src=\"/images/banner.png\"",
+      "  alt=\"Descriptive alt text\"",
+      "  caption=\"Optional caption\"",
+      "/>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Image": {
+    "prefix": [
+      "image",
+      "sx-image"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Image: inline documentation screenshot",
+    "body": [
+      "<Image",
+      "  src=\"/images/screenshot.png\"",
+      "  alt=\"Alt text\"",
+      "  caption=\"Optional caption\"",
+      "/>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Video YouTube": {
+    "prefix": [
+      "video",
+      "sx-video"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Video: YouTube embed",
+    "body": [
+      "<Video",
+      "  type=\"youtube\"",
+      "  id=\"video-id\"",
+      "  title=\"Video title\"",
+      "  caption=\"Optional caption\"",
+      "/>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Video Vimeo": {
+    "prefix": [
+      "video-vimeo",
+      "sx-vimeo"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Video: Vimeo embed",
+    "body": [
+      "<Video",
+      "  type=\"vimeo\"",
+      "  id=\"video-id\"",
+      "  title=\"Video title\"",
+      "  caption=\"Optional caption\"",
+      "/>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Video (raw video)": {
+    "prefix": [
+      "video-raw",
+      "sx-raw-video"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Video: raw HTML5 video",
+    "body": [
+      "<Video",
+      "  type=\"video\"",
+      "  src=\"/videos/demo.mp4\"",
+      "  title=\"Video title\"",
+      "  caption=\"Optional caption\"",
+      "/>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Frontmatter (changelog)": {
+    "prefix": [
+      "frontmatter-changelog",
+      "sx-fm-changelog"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium changelog MDX frontmatter template",
+    "body": [
+      "---",
+      "title: \"v0.1.0 — Release title\"",
+      "summary: \"Short summary of this release.\"",
+      "version: \"0.1.0\"",
+      "date: \"2026-04-09\"",
+      "banner: \"/images/changelogs/.png\"",
+      "tags: [\"feature\"]",
+      "published: true",
+      "---",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Frontmatter (guide)": {
+    "prefix": [
+      "frontmatter-guide",
+      "sx-fm-guide"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium guide MDX frontmatter template",
+    "body": [
+      "---",
+      "title: \"Getting Started\"",
+      "description: \"Brief description of this guide page.\"",
+      "order: 1",
+      "---",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Steps": {
+    "prefix": [
+      "steps",
+      "sx-steps"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Steps compound: numbered step-by-step guide",
+    "body": [
+      "<Steps>",
+      "  <Step title=\"First step\">",
+      "    Content",
+      "  </Step>",
+      "  <Step title=\"Second step\">",
+      "    Content",
+      "  </Step>",
+      "</Steps>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Step": {
+    "prefix": [
+      "step",
+      "sx-step"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Step: single step inside <Steps>",
+    "body": [
+      "<Step title=\"Step title\">",
+      "  Content",
+      "</Step>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Tabs": {
+    "prefix": [
+      "tabs",
+      "sx-tabs"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Tabs compound: tabbed content switcher",
+    "body": [
+      "<Tabs>",
+      "  <Tab label=\"Tab 1\">",
+      "    Content",
+      "  </Tab>",
+      "  <Tab label=\"Tab 2\">",
+      "    Content",
+      "  </Tab>",
+      "</Tabs>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Tab": {
+    "prefix": [
+      "tab",
+      "sx-tab"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Tab: single panel inside <Tabs>",
+    "body": [
+      "<Tab label=\"Label\">",
+      "  Content",
+      "</Tab>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Card": {
+    "prefix": [
+      "card",
+      "sx-card"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Card compound: bordered content card",
+    "body": [
+      "<Card variant=\"default\">",
+      "  <CardHeader>Title</CardHeader>",
+      "  <CardBody>",
+      "    Content",
+      "  </CardBody>",
+      "  <CardFooter>Footer</CardFooter>",
+      "</Card>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Card (minimal)": {
+    "prefix": [
+      "card-minimal",
+      "sx-card-min"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Card: header and body only",
+    "body": [
+      "<Card>",
+      "  <CardHeader>Title</CardHeader>",
+      "  <CardBody>",
+      "    Content",
+      "  </CardBody>",
+      "</Card>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Table": {
+    "prefix": [
+      "table",
+      "sx-table"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Table compound: structured data table",
+    "body": [
+      "<Table variant=\"default\">",
+      "  <TableHead>",
+      "    <TableRow>",
+      "      <TableCell header>Column 1</TableCell>",
+      "      <TableCell header>Column 2</TableCell>",
+      "    </TableRow>",
+      "  </TableHead>",
+      "  <TableBody>",
+      "    <TableRow>",
+      "      <TableCell>Value 1</TableCell>",
+      "      <TableCell>Value 2</TableCell>",
+      "    </TableRow>",
+      "  </TableBody>",
+      "</Table>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Table Row": {
+    "prefix": [
+      "table-row",
+      "sx-table-row"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium TableRow with two cells",
+    "body": [
+      "<TableRow>",
+      "  <TableCell>Value 1</TableCell>",
+      "  <TableCell align=\"left\">Value 2</TableCell>",
+      "</TableRow>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Table Header Row": {
+    "prefix": [
+      "table-head",
+      "sx-table-head"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium header row for tables",
+    "body": [
+      "<TableRow>",
+      "  <TableCell header>Column 1</TableCell>",
+      "  <TableCell header>Column 2</TableCell>",
+      "</TableRow>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Folder Structure (JSX)": {
+    "prefix": [
+      "folder-structure",
+      "sx-folder-structure"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Interactive file-tree explorer — JSX tag mode",
+    "body": [
+      "<FolderStructure title=\"project structure\">",
+      "  <Folder name=\"src\" open>",
+      "    <File name=\"index.ts\" comment=\"Entry point\" />",
+      "    <File name=\"app.module.ts\" />",
+      "  </Folder>",
+      "  <File name=\"package.json\" />",
+      "</FolderStructure>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Folder Structure (string)": {
+    "prefix": [
+      "folder-structure-str",
+      "sx-folder-structure-str"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Interactive file-tree explorer — indented string mode",
+    "body": [
+      "<FolderStructure title=\"project structure\">{`",
+      "  src/ open",
+      "    index.ts # Entry point",
+      "    app.module.ts # Root module",
+      "  tsconfig.json",
+      "  package.json",
+      "`}</FolderStructure>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium Folder": {
+    "prefix": [
+      "sx-folder",
+      "folder"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Folder node inside <FolderStructure>",
+    "body": [
+      "<Folder name=\"src\" open>",
+      "  ",
+      "</Folder>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium File": {
+    "prefix": [
+      "sx-file",
+      "file"
+    ],
+    "scope": "mdx,markdown",
+    "description": "File node inside <FolderStructure> or <Folder>",
+    "body": [
+      "<File name=\"index.ts\" />",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium CodeTabs": {
+    "prefix": [
+      "code-tabs",
+      "sx-code-tabs"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Interactive tabbed code block switcher",
+    "body": [
+      "<CodeTabs>",
+      "  <Tab label=\"TypeScript\" language=\"ts\">",
+      "",
+      "```ts",
+      "// code here",
+      "```",
+      "",
+      "  </Tab>",
+      "  <Tab label=\"JavaScript\" language=\"js\">",
+      "",
+      "```js",
+      "// code here",
+      "```",
+      "",
+      "  </Tab>",
+      "</CodeTabs>",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium CodeBlock": {
+    "prefix": [
+      "codeblock",
+      "sx-codeblock",
+      "code-block"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium standalone code block with filename header",
+    "body": [
+      "```typescript",
+      "// your code here",
+      "```",
+      "",
+      "$0"
+    ]
+  },
+  "Spraxium CodeBlock (explicit)": {
+    "prefix": [
+      "codeblock-explicit",
+      "sx-codeblock-explicit"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium CodeBlock with explicit language and filename props",
+    "body": [
+      "<CodeBlock language=\"typescript\" filename=\"main.ts\">",
+      "",
+      "```typescript",
+      "// your code here",
+      "```",
+      "",
+      "</CodeBlock>",
+      "",
+      "$0"
+    ]
+  }
+}

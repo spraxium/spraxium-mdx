@@ -1,0 +1,41 @@
+{
+  "comments": {
+    "blockComment": ["{/*", "*/}"]
+  },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["<", ">"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"", "notIn": ["string"] },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] },
+    { "open": "`", "close": "`", "notIn": ["string", "comment"] },
+    { "open": "/**", "close": " */" }
+  ],
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["<", ">"],
+    ["\"", "\""],
+    ["'", "'"],
+    ["`", "`"]
+  ],
+  "wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\`\\~\\!\\@\\#\\%\\^\\&\\*\\(\\)\\-\\=\\+\\[\\{\\]\\}\\\\\\|\\;\\:\\'\\\"\\,\\.\\<\\>\\/\\?\\s]+)",
+  "onEnterRules": [
+    {
+      "beforeText": "^\\s*<(Callout|Banner|DocImage|DocVideo|Steps|Step|Tabs|Tab|Card|CardHeader|CardBody|CardFooter|Table|TableHead|TableBody|TableRow|TableCell|FolderStructure|Folder|File|CodeTabs|CodeBlock)(\\s[^>]*[^/])?>\\s*$",
+      "afterText": "^\\s*</(Callout|Banner|DocImage|DocVideo|Steps|Step|Tabs|Tab|Card|CardHeader|CardBody|CardFooter|Table|TableHead|TableBody|TableRow|TableCell|FolderStructure|Folder|File|CodeTabs|CodeBlock)>",
+      "action": { "indent": "indentOutdent" }
+    },
+    {
+      "beforeText": "^\\s*<(Callout|Banner|DocImage|DocVideo|Steps|Step|Tabs|Tab|Card|CardHeader|CardBody|CardFooter|Table|TableHead|TableBody|TableRow|TableCell|FolderStructure|Folder|File|CodeTabs|CodeBlock)(\\s[^>]*[^/])?>\\s*$",
+      "action": { "indent": "indent" }
+    }
+  ]
+}

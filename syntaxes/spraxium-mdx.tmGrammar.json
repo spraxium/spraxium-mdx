@@ -1,0 +1,154 @@
+{
+  "name": "Spraxium MDX Components",
+  "scopeName": "spraxium.components.injection",
+  "injectionSelector": "L:text.html.mdx, L:text.html.markdown - (meta.embedded | source)",
+  "patterns": [
+    { "include": "#spraxium-open-tag" },
+    { "include": "#spraxium-close-tag" },
+    { "include": "#spraxium-frontmatter-key" }
+  ],
+  "repository": {
+    "spraxium-open-tag": {
+      "begin": "(<)(Callout|Banner|Image|Video|Steps|Step|Tabs|Tab|Card|CardHeader|CardBody|CardFooter|Table|TableHead|TableBody|TableRow|TableCell|FolderStructure|Folder|File|CodeTabs|CodeBlock)(?=[\\s/>])",
+      "beginCaptures": {
+        "1": { "name": "spraxium.punctuation.tag.open" },
+        "2": { "name": "spraxium.component.name" }
+      },
+      "end": "(/?>)",
+      "endCaptures": {
+        "0": { "name": "spraxium.punctuation.tag.close" }
+      },
+      "patterns": [
+        { "include": "#prop-value" },
+        { "include": "#prop-expression" },
+        { "include": "#prop-name" }
+      ]
+    },
+
+    "spraxium-close-tag": {
+      "match": "(</)(Callout|Banner|Image|Video|Steps|Step|Tabs|Tab|Card|CardHeader|CardBody|CardFooter|Table|TableHead|TableBody|TableRow|TableCell|FolderStructure|Folder|File|CodeTabs|CodeBlock)(>)",
+      "captures": {
+        "1": { "name": "spraxium.punctuation.tag.open" },
+        "2": { "name": "spraxium.component.name" },
+        "3": { "name": "spraxium.punctuation.tag.close" }
+      }
+    },
+
+    "prop-value": {
+      "begin": "\\b(\\w+)\\s*(=)\\s*(\")",
+      "beginCaptures": {
+        "1": { "name": "spraxium.attribute.name" },
+        "2": { "name": "spraxium.attribute.operator" },
+        "3": { "name": "spraxium.attribute.value" }
+      },
+      "end": "(\")",
+      "endCaptures": {
+        "0": { "name": "spraxium.attribute.value" }
+      },
+      "contentName": "spraxium.attribute.value"
+    },
+
+    "prop-expression": {
+      "begin": "\\b(\\w+)\\s*(=)\\s*(\\{)",
+      "beginCaptures": {
+        "1": { "name": "spraxium.attribute.name" },
+        "2": { "name": "spraxium.attribute.operator" },
+        "3": { "name": "spraxium.punctuation.tag.open" }
+      },
+      "end": "(\\})",
+      "endCaptures": {
+        "0": { "name": "spraxium.punctuation.tag.close" }
+      }
+    },
+
+    "prop-name": {
+      "match": "\\b(\\w+)\\b",
+      "name": "spraxium.attribute.name"
+    },
+
+    "spraxium-frontmatter-key": {
+      "match": "(?:^|(?<=\\n))(title|summary|version|date|banner|tags|published|description|order)(?=\\s*:)",
+      "name": "spraxium.frontmatter.key"
+    }
+  }
+}
+
+
+    "prop-enum": {
+      "comment": "Props with known enum values: tone, type, variant, align",
+      "begin": "\\b(tone|type|variant|align)\\s*(=)\\s*(\")",
+      "beginCaptures": {
+        "1": { "name": "entity.other.attribute-name.spraxium entity.other.attribute-name" },
+        "2": { "name": "keyword.operator.assignment.spraxium keyword.operator.assignment" },
+        "3": { "name": "string.quoted.double.spraxium" }
+      },
+      "end": "(\"\\"),
+      "endCaptures": {
+        "0": { "name": "string.quoted.double.spraxium" }
+      },
+      "patterns": [
+        {
+          "match": "\\b(info|success|warning|youtube|vimeo|video|default|outlined|elevated|striped|compact|left|center|right)\\b",
+          "name": "string.quoted.double.spraxium"
+        }
+      ]
+    },
+
+    "prop-string": {
+      "comment": "String/quoted props: src, alt, caption, title, id, label, defaultIndex, colSpan, rowSpan, name, comment, language, filename, code",
+      "begin": "\\b(src|alt|caption|title|id|label|defaultIndex|colSpan|rowSpan|name|comment|language|filename|code)\\s*(=)\\s*(\")",
+      "beginCaptures": {
+        "1": { "name": "entity.other.attribute-name.spraxium entity.other.attribute-name" },
+        "2": { "name": "keyword.operator.assignment.spraxium keyword.operator.assignment" },
+        "3": { "name": "string.quoted.double.spraxium" }
+      },
+      "end": "(\"\\"),
+      "endCaptures": {
+        "0": { "name": "string.quoted.double.spraxium" }
+      },
+      "contentName": "string.quoted.double.spraxium"
+    },
+
+    "prop-expression": {
+      "comment": "JSX expression props: propName={...}",
+      "begin": "\\b(\\w+)\\s*(=)\\s*(\\{)",
+      "beginCaptures": {
+        "1": { "name": "entity.other.attribute-name.spraxium entity.other.attribute-name" },
+        "2": { "name": "keyword.operator.assignment.spraxium keyword.operator.assignment" },
+        "3": { "name": "punctuation.section.embedded.begin.spraxium punctuation.section.embedded.begin" }
+      },
+      "end": "(\\})",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.embedded.end.spraxium punctuation.section.embedded.end" }
+      },
+      "contentName": "meta.embedded.expression.spraxium"
+    },
+
+    "prop-boolean": {
+      "comment": "Boolean shorthand props (no value) and catch-all attribute names",
+      "match": "\\b(\\w+)\\b(?!\\s*=)",
+      "name": "entity.other.attribute-name.spraxium entity.other.attribute-name"
+    },
+
+    "prop-any-string": {
+      "comment": "Catch-all for any unrecognized quoted string prop: propName=\"...\"",
+      "begin": "\\b(\\w+)\\s*(=)\\s*(\"\\"),
+      "beginCaptures": {
+        "1": { "name": "entity.other.attribute-name.spraxium entity.other.attribute-name" },
+        "2": { "name": "keyword.operator.assignment.spraxium keyword.operator.assignment" },
+        "3": { "name": "string.quoted.double.spraxium" }
+      },
+      "end": "(\"\\"),
+      "endCaptures": {
+        "0": { "name": "string.quoted.double.spraxium" }
+      },
+      "contentName": "string.quoted.double.spraxium"
+    },
+
+    "spraxium-frontmatter-key": {
+      "comment": "Frontmatter YAML keys used by Spraxium MDX templates",
+      "match": "(?:^|(?<=\\n))(title|summary|version|date|banner|tags|published|description|order)(?=\\s*:)",
+      "name": "support.type.property-name.frontmatter.spraxium support.type.property-name"
+    }
+  }
+}

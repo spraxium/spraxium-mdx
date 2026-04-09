@@ -2,9 +2,9 @@
   <img src=".github/assets/logo.png" alt="Spraxium MDX" width="200" />
 
   ## Spraxium MDX
-
-  VS Code extension with syntax highlighting, autocomplete, hover docs, and diagnostics for Spraxium MDX components.
 </div>
+
+VS Code extension with syntax highlighting, autocomplete, hover docs, and diagnostics for Spraxium MDX components.
 
 Provides syntax highlighting, autocomplete, hover documentation, diagnostics, and snippets for **21 custom MDX components** used throughout the Spraxium documentation.
 
