@@ -1,0 +1,184 @@
+{
+  "name": "spraxium-mdx",
+  "displayName": "Spraxium MDX",
+  "description": "Syntax highlighting, autocomplete, hover docs, and diagnostics for Spraxium custom MDX components (Callout, Banner, DocImage, DocVideo, CodeTabs, CodeBlock, and more).",
+  "version": "0.1.0",
+  "publisher": "spraxium",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spraxium/spraxium"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "mdx",
+    "spraxium",
+    "components",
+    "autocomplete",
+    "syntax highlighting"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configurationDefaults": {
+      "[mdx]": {
+        "editor.tabSize": 2,
+        "editor.detectIndentation": true
+      },
+      "[markdown]": {
+        "editor.tabSize": 2,
+        "editor.detectIndentation": true
+      },
+      "editor.tokenColorCustomizations": {
+        "[*]": {
+          "textMateRules": [
+            {
+              "scope": "support.class.component.spraxium",
+              "settings": {
+                "foreground": "#4EC9B0",
+                "fontStyle": ""
+              }
+            },
+            {
+              "scope": "punctuation.definition.tag.begin.spraxium",
+              "settings": {
+                "foreground": "#808080"
+              }
+            },
+            {
+              "scope": "punctuation.definition.tag.end.spraxium",
+              "settings": {
+                "foreground": "#808080"
+              }
+            },
+            {
+              "scope": "entity.other.attribute-name.spraxium",
+              "settings": {
+                "foreground": "#9CDCFE"
+              }
+            },
+            {
+              "scope": "support.constant.property-value.spraxium",
+              "settings": {
+                "foreground": "#CE9178"
+              }
+            },
+            {
+              "scope": "string.quoted.double.spraxium",
+              "settings": {
+                "foreground": "#CE9178"
+              }
+            },
+            {
+              "scope": "punctuation.definition.string.begin.spraxium",
+              "settings": {
+                "foreground": "#CE9178"
+              }
+            },
+            {
+              "scope": "punctuation.definition.string.end.spraxium",
+              "settings": {
+                "foreground": "#CE9178"
+              }
+            },
+            {
+              "scope": "support.type.property-name.frontmatter.spraxium",
+              "settings": {
+                "foreground": "#9CDCFE"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "mdx",
+        "aliases": [
+          "MDX",
+          "mdx"
+        ],
+        "extensions": [
+          ".mdx"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mdx",
+        "scopeName": "text.html.mdx",
+        "path": "./syntaxes/mdx.tmGrammar.json"
+      },
+      {
+        "path": "./syntaxes/spraxium-mdx.tmGrammar.json",
+        "scopeName": "spraxium.components.injection",
+        "injectTo": [
+          "text.html.mdx",
+          "text.html.markdown"
+        ]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "mdx",
+        "path": "./snippets/spraxium-mdx.code-snippets"
+      },
+      {
+        "language": "markdown",
+        "path": "./snippets/spraxium-mdx.code-snippets"
+      }
+    ],
+    "configuration": {
+      "title": "Spraxium MDX",
+      "properties": {
+        "spraxium.formatting.tabWidth": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 8,
+          "markdownDescription": "Number of spaces per indentation level inside Spraxium MDX components. Overrides `editor.tabSize` for MDX/Markdown files. Set to `0` to use the editor default. When `editor.detectIndentation` is enabled, the file's existing indentation takes priority."
+        },
+        "spraxium.lint.duplicateTitles": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Warn when two MDX files in the workspace share the same `title`. Disable if you intentionally reuse titles across sections."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -watch -p tsconfig.json",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "pnpm run compile",
+    "prepare": "husky",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.11",
+    "@commitlint/cli": "^20.5.0",
+    "@commitlint/config-conventional": "^20.5.0",
+    "@types/node": "^20.19.39",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "husky": "^9.1.7",
+    "typescript": "^5.4.0"
+  },
+  "packageManager": "pnpm@8.15.0",
+  "dependencies": {
+    "@commitlint/types": "^20.5.0"
+  }
+}
