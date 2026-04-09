@@ -2,7 +2,7 @@
   "name": "spraxium-mdx",
   "displayName": "Spraxium MDX",
   "description": "Syntax highlighting, autocomplete, hover docs, and diagnostics for Spraxium custom MDX components (Callout, Banner, Image, Video, CodeTabs, CodeBlock, and more).",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publisher": "spraxium",
   "license": "Apache-2.0",
   "private": true,
