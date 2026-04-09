@@ -1,1 +1,1 @@
-export { createDiagnostic, fieldRange } from './diagnostic.factory';
+export { createDiagnostic, fieldRange } from "./diagnostic.factory";

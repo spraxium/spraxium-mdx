@@ -415,8 +415,7 @@ export const DEFINITIONS: ReadonlyArray<ComponentDefinition> = [
       {
         name: "language",
         type: "string",
-        description:
-          'Language for syntax highlighting (e.g. `"typescript"`, `"bash"`, `"json"`).',
+        description: 'Language for syntax highlighting (e.g. `"typescript"`, `"bash"`, `"json"`).',
         default: "typescript",
       },
       {

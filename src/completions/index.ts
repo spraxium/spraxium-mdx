@@ -1,1 +1,1 @@
-export { CompletionProvider } from './completion.provider';
+export { CompletionProvider } from "./completion.provider";

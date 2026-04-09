@@ -1,7 +1,7 @@
-import * as path from 'node:path';
-import * as vscode from 'vscode';
-import { createDiagnostic, fieldRange } from '../utils';
-import type { DiagnosticRule, RuleContext, RuleResult } from '../types';
+import * as path from "node:path";
+import * as vscode from "vscode";
+import type { DiagnosticRule, RuleContext, RuleResult } from "../types";
+import { createDiagnostic, fieldRange } from "../utils";
 
 export class DuplicateOrderRule implements DiagnosticRule {
   private readonly orderIndex = new Map<string, Set<string>>();
@@ -24,7 +24,7 @@ export class DuplicateOrderRule implements DiagnosticRule {
       }
     }
 
-    if (!frontmatter || effectiveType !== 'guide') {
+    if (!frontmatter || effectiveType !== "guide") {
       this.orderByUri.delete(uriStr);
       return previousOrderKey
         ? { diagnostics: [], peersToRevalidate: previousPeers }
@@ -32,7 +32,7 @@ export class DuplicateOrderRule implements DiagnosticRule {
     }
 
     const order = (frontmatter.fields as Record<string, unknown>).order;
-    if (typeof order !== 'number') {
+    if (typeof order !== "number") {
       this.orderByUri.delete(uriStr);
       return previousOrderKey
         ? { diagnostics: [], peersToRevalidate: previousPeers }
@@ -64,11 +64,11 @@ export class DuplicateOrderRule implements DiagnosticRule {
             frontmatter.fieldLines,
             frontmatter.startLine,
             frontmatter.endLine,
-            'order'
+            "order"
           ),
-          `Another guide in this section already uses \`order: ${order}\` (${names.join(', ')}). Each guide must have a unique order within its section.`,
+          `Another guide in this section already uses \`order: ${order}\` (${names.join(", ")}). Each guide must have a unique order within its section.`,
           vscode.DiagnosticSeverity.Warning,
-          'duplicate-order'
+          "duplicate-order"
         )
       );
     }

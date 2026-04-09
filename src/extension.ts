@@ -1,23 +1,23 @@
-import * as vscode from 'vscode';
-import { MDX_SELECTOR } from './constants';
-import { applyTabWidth } from './utils';
-import { CompletionProvider } from './completions';
+import * as vscode from "vscode";
+import { CompletionProvider } from "./completions";
 import {
   ComponentNameStrategy,
   PropNameStrategy,
   PropValueStrategy,
-} from './completions/strategies';
-import { DiagnosticsProvider } from './diagnostics';
+} from "./completions/strategies";
+import { MDX_SELECTOR } from "./constants";
+import { DiagnosticsProvider } from "./diagnostics";
 import {
   DuplicateOrderRule,
   DuplicateTitleRule,
   FrontmatterFieldsRule,
   FrontmatterPresenceRule,
   UnknownPropRule,
-} from './diagnostics/rules';
-import { HoverProvider } from './hovers';
-import { FrontmatterParser, TagParser } from './parsers';
-import { ComponentRegistry } from './registry';
+} from "./diagnostics/rules";
+import { HoverProvider } from "./hovers";
+import { FrontmatterParser, TagParser } from "./parsers";
+import { ComponentRegistry } from "./registry";
+import { applyTabWidth } from "./utils";
 
 export function activate(context: vscode.ExtensionContext): void {
   const registry = new ComponentRegistry();
@@ -56,7 +56,7 @@ export function activate(context: vscode.ExtensionContext): void {
   applyTabWidth();
   context.subscriptions.push(
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration('spraxium.formatting.tabWidth')) applyTabWidth();
+      if (e.affectsConfiguration("spraxium.formatting.tabWidth")) applyTabWidth();
     })
   );
 

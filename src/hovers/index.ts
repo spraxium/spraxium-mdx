@@ -1,1 +1,1 @@
-export { HoverProvider } from './hover.provider';
+export { HoverProvider } from "./hover.provider";

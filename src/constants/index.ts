@@ -1,1 +1,1 @@
-export { MDX_SELECTOR } from './mdx-selector.constants';
+export { MDX_SELECTOR } from "./mdx-selector.constants";

@@ -1,1 +1,1 @@
-export type { RuleContext, RuleResult, DiagnosticRule } from './rule.types';
+export type { DiagnosticRule, RuleContext, RuleResult } from "./rule.types";

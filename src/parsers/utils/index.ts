@@ -1,8 +1,13 @@
 export {
-  stripInvisibles,
-  INVISIBLE_PREFIX_RE,
-  FIELD_RE,
+  detectTypeFromPath,
+  isMissing,
+  resolveDocType,
+  signalsFromFields,
+} from "./doc-type.detector";
+export {
   ARRAY_ITEM_RE,
+  FIELD_RE,
+  INVISIBLE_PREFIX_RE,
+  stripInvisibles,
 } from "./frontmatter.utils";
-export { toWhitespaceMask, sanitizeAttributes } from "./tag.utils";
-export { signalsFromFields, detectTypeFromPath, resolveDocType, isMissing } from "./doc-type.detector";
+export { sanitizeAttributes, toWhitespaceMask } from "./tag.utils";

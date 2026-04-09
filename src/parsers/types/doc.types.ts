@@ -1,1 +1,1 @@
-export type DocType = 'guide' | 'changelog';
+export type DocType = "guide" | "changelog";

@@ -1,4 +1,4 @@
-import type * as vscode from 'vscode';
+import type * as vscode from "vscode";
 
 export function getMultilineBefore(
   document: vscode.TextDocument,
@@ -10,5 +10,5 @@ export function getMultilineBefore(
     const lineText = document.lineAt(i).text;
     lines.push(i === position.line ? lineText.substring(0, position.character) : lineText);
   }
-  return lines.join('\n');
+  return lines.join("\n");
 }

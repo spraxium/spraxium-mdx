@@ -1,8 +1,8 @@
-import * as vscode from 'vscode';
-import { isMissing, signalsFromFields } from '../../parsers';
-import { createDiagnostic, fieldRange } from '../utils';
-import type { DiagnosticRule, RuleContext, RuleResult } from '../types';
-import { GUIDE_REQUIRED, CHANGELOG_REQUIRED } from '../constants';
+import * as vscode from "vscode";
+import { isMissing, signalsFromFields } from "../../parsers";
+import { CHANGELOG_REQUIRED, GUIDE_REQUIRED } from "../constants";
+import type { DiagnosticRule, RuleContext, RuleResult } from "../types";
+import { createDiagnostic, fieldRange } from "../utils";
 
 export class FrontmatterFieldsRule implements DiagnosticRule {
   validate(context: RuleContext): RuleResult {
@@ -20,24 +20,24 @@ export class FrontmatterFieldsRule implements DiagnosticRule {
       diagnostics.push(
         createDiagnostic(
           fmRange,
-          'Frontmatter mixes guide fields (`description`, `order`, `category`) with changelog fields (`version`, `summary`, `published`, `date`). Use only one format.',
+          "Frontmatter mixes guide fields (`description`, `order`, `category`) with changelog fields (`version`, `summary`, `published`, `date`). Use only one format.",
           vscode.DiagnosticSeverity.Error,
-          'mixed-frontmatter-types'
+          "mixed-frontmatter-types"
         )
       );
     }
 
-    if (effectiveType === 'guide') {
+    if (effectiveType === "guide") {
       this.validateGuide(f, fmRange, range, diagnostics);
-    } else if (effectiveType === 'changelog') {
+    } else if (effectiveType === "changelog") {
       this.validateChangelog(f, fmRange, range, diagnostics);
-    } else if (isMissing(f, 'title')) {
+    } else if (isMissing(f, "title")) {
       diagnostics.push(
         createDiagnostic(
           fmRange,
-          'MDX frontmatter is missing a `title` field.',
+          "MDX frontmatter is missing a `title` field.",
           vscode.DiagnosticSeverity.Warning,
-          'missing-field-title'
+          "missing-field-title"
         )
       );
     }
@@ -64,13 +64,13 @@ export class FrontmatterFieldsRule implements DiagnosticRule {
       }
     }
 
-    if ('order' in fields && !isMissing(fields, 'order') && typeof fields.order !== 'number') {
+    if ("order" in fields && !isMissing(fields, "order") && typeof fields.order !== "number") {
       diagnostics.push(
         createDiagnostic(
-          range('order'),
-          '`order` must be a number (e.g., `order: 1`).',
+          range("order"),
+          "`order` must be a number (e.g., `order: 1`).",
           vscode.DiagnosticSeverity.Error,
-          'invalid-field-type'
+          "invalid-field-type"
         )
       );
     }
@@ -96,25 +96,25 @@ export class FrontmatterFieldsRule implements DiagnosticRule {
     }
 
     if (
-      'published' in fields &&
-      !isMissing(fields, 'published') &&
-      typeof fields.published !== 'boolean'
+      "published" in fields &&
+      !isMissing(fields, "published") &&
+      typeof fields.published !== "boolean"
     ) {
       diagnostics.push(
         createDiagnostic(
-          range('published'),
-          '`published` must be a boolean (`true` or `false`).',
+          range("published"),
+          "`published` must be a boolean (`true` or `false`).",
           vscode.DiagnosticSeverity.Error,
-          'invalid-field-type'
+          "invalid-field-type"
         )
       );
     }
 
     const dateVal = fields.date;
     if (
-      'date' in fields &&
-      !isMissing(fields, 'date') &&
-      typeof dateVal === 'string' &&
+      "date" in fields &&
+      !isMissing(fields, "date") &&
+      typeof dateVal === "string" &&
       !/^\d{4}-\d{2}-\d{2}$/.test(dateVal)
     ) {
       diagnostics.push(

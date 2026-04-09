@@ -1,9 +1,5 @@
-import type { FrontmatterResult } from './types';
-import {
-  FIELD_RE,
-  ARRAY_ITEM_RE,
-  stripInvisibles,
-} from './utils';
+import type { FrontmatterResult } from "./types";
+import { ARRAY_ITEM_RE, FIELD_RE, stripInvisibles } from "./utils";
 
 export class FrontmatterParser {
   parse(lines: ReadonlyArray<string>): FrontmatterResult | null {
@@ -19,15 +15,15 @@ export class FrontmatterParser {
   findOpeningFence(lines: ReadonlyArray<string>): number {
     for (let i = 0; i < lines.length; i++) {
       const normalized = stripInvisibles(lines[i]).trim();
-      if (normalized === '') continue;
-      return normalized === '---' ? i : -1;
+      if (normalized === "") continue;
+      return normalized === "---" ? i : -1;
     }
     return -1;
   }
 
   private findClosingFence(lines: ReadonlyArray<string>, startLine: number): number {
     for (let i = startLine + 1; i < lines.length; i++) {
-      if (stripInvisibles(lines[i]).trim() === '---') return i;
+      if (stripInvisibles(lines[i]).trim() === "---") return i;
     }
     return -1;
   }
@@ -50,7 +46,7 @@ export class FrontmatterParser {
         const rawVal = match[2].trim();
         fieldLines.set(key, i);
 
-        if (rawVal === '') {
+        if (rawVal === "") {
           const items = this.parseMultilineArray(lines, i + 1, endLine);
           fields[key] = items.values;
           i = items.nextIndex;
@@ -77,8 +73,8 @@ export class FrontmatterParser {
     while (i < endLine && ARRAY_ITEM_RE.test(lines[i])) {
       values.push(
         lines[i]
-          .replace(/^\s+-\s*/, '')
-          .replace(/^['']|['']$/g, '')
+          .replace(/^\s+-\s*/, "")
+          .replace(/^['']|['']$/g, "")
           .trim()
       );
       i++;
@@ -88,18 +84,17 @@ export class FrontmatterParser {
   }
 
   private parseScalar(raw: string): unknown {
-    if (raw.startsWith('[') && raw.endsWith(']')) {
+    if (raw.startsWith("[") && raw.endsWith("]")) {
       return raw
         .slice(1, -1)
-        .split(',')
-        .map((s) => s.trim().replace(/^['']|['']$/g, ''))
+        .split(",")
+        .map((s) => s.trim().replace(/^['']|['']$/g, ""))
         .filter(Boolean);
     }
-    if (raw === 'true') return true;
-    if (raw === 'false') return false;
-    if (raw === 'null' || raw === '~') return null;
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+    if (raw === "null" || raw === "~") return null;
     if (/^-?\d+(\.\d+)?$/.test(raw)) return Number(raw);
-    return raw.replace(/^[''](.*)['']$/, '$1');
+    return raw.replace(/^[''](.*)['']$/, "$1");
   }
 }
-

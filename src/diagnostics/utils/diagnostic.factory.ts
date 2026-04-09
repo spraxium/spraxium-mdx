@@ -1,6 +1,6 @@
-import * as vscode from 'vscode';
+import * as vscode from "vscode";
 
-const SOURCE = 'spraxium-mdx';
+const SOURCE = "spraxium-mdx";
 
 export function createDiagnostic(
   range: vscode.Range,
@@ -22,7 +22,7 @@ export function fieldRange(
   key: string
 ): vscode.Range {
   const lineNum = fieldLines.get(key) ?? Math.min(startLine + 1, endLine);
-  const lineText = lines[lineNum] ?? '';
+  const lineText = lines[lineNum] ?? "";
   const col = lineText.indexOf(key);
   return new vscode.Range(lineNum, col >= 0 ? col : 0, lineNum, lineText.trimEnd().length);
 }

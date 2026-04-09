@@ -1,1 +1,1 @@
-export type { CompletionStrategy } from './completion.strategy';
+export type { CompletionStrategy } from "./completion.strategy";

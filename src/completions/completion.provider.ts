@@ -1,6 +1,6 @@
-import type * as vscode from 'vscode';
-import type { CompletionStrategy } from './types';
-import { getMultilineBefore } from './utils';
+import type * as vscode from "vscode";
+import type { CompletionStrategy } from "./types";
+import { getMultilineBefore } from "./utils";
 
 export class CompletionProvider implements vscode.CompletionItemProvider {
   constructor(private readonly strategies: Array<CompletionStrategy>) {}

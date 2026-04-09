@@ -1,5 +1,5 @@
-import type * as vscode from 'vscode';
-import type { FrontmatterResult, DocType } from '../../parsers/types';
+import type * as vscode from "vscode";
+import type { DocType, FrontmatterResult } from "../../parsers/types";
 
 export interface RuleContext {
   readonly document: vscode.TextDocument;

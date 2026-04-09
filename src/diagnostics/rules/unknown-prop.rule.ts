@@ -1,8 +1,8 @@
-import * as vscode from 'vscode';
-import type { TagParser } from '../../parsers';
-import type { ComponentRegistry } from '../../registry';
-import { createDiagnostic } from '../utils';
-import type { DiagnosticRule, RuleContext, RuleResult } from '../types';
+import * as vscode from "vscode";
+import type { TagParser } from "../../parsers";
+import type { ComponentRegistry } from "../../registry";
+import type { DiagnosticRule, RuleContext, RuleResult } from "../types";
+import { createDiagnostic } from "../utils";
 
 export class UnknownPropRule implements DiagnosticRule {
   constructor(
@@ -23,14 +23,14 @@ export class UnknownPropRule implements DiagnosticRule {
         const startPos = document.positionAt(prop.startOffset);
         const endPos = document.positionAt(prop.endOffset);
         const component = this.registry.get(tag.componentName);
-        const allowedList = component ? component.props.map((p) => `\`${p.name}\``).join(', ') : '';
+        const allowedList = component ? component.props.map((p) => `\`${p.name}\``).join(", ") : "";
 
         diagnostics.push(
           createDiagnostic(
             new vscode.Range(startPos, endPos),
             `Unknown prop \`${prop.propName}\` on <${tag.componentName}>. Allowed props: ${allowedList}.`,
             vscode.DiagnosticSeverity.Error,
-            'unknown-component-prop'
+            "unknown-component-prop"
           )
         );
       }

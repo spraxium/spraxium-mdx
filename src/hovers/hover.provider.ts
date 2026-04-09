@@ -1,11 +1,11 @@
-import * as vscode from 'vscode';
-import type { ComponentRegistry, ComponentDefinition } from '../registry';
+import * as vscode from "vscode";
+import type { ComponentDefinition, ComponentRegistry } from "../registry";
 
 export class HoverProvider implements vscode.HoverProvider {
   private readonly componentPattern: RegExp;
 
   constructor(private readonly registry: ComponentRegistry) {
-    this.componentPattern = new RegExp(`<(?:${registry.names.join('|')})`);
+    this.componentPattern = new RegExp(`<(?:${registry.names.join("|")})`);
   }
 
   provideHover(
@@ -22,8 +22,8 @@ export class HoverProvider implements vscode.HoverProvider {
     const lineText = document.lineAt(position).text;
     const contextBefore = lineText.substring(0, wordRange.start.character);
     const isTagContext =
-      contextBefore.endsWith('<') ||
-      contextBefore.endsWith('</') ||
+      contextBefore.endsWith("<") ||
+      contextBefore.endsWith("</") ||
       this.componentPattern.test(contextBefore);
 
     if (!isTagContext) return undefined;
@@ -32,7 +32,7 @@ export class HoverProvider implements vscode.HoverProvider {
   }
 
   private buildContent(component: ComponentDefinition): vscode.MarkdownString {
-    const md = new vscode.MarkdownString('', true);
+    const md = new vscode.MarkdownString("", true);
     md.isTrusted = false;
     md.supportHtml = false;
 
@@ -44,10 +44,10 @@ export class HoverProvider implements vscode.HoverProvider {
     }
 
     if (component.props.length > 0) {
-      md.appendMarkdown('**Props**\n\n');
+      md.appendMarkdown("**Props**\n\n");
       for (const prop of component.props) {
-        const required = prop.required ? ' *(required)*' : '';
-        const defaultVal = prop.default !== undefined ? ` (default: \`'${prop.default}'\`)` : '';
+        const required = prop.required ? " *(required)*" : "";
+        const defaultVal = prop.default !== undefined ? ` (default: \`'${prop.default}'\`)` : "";
         md.appendMarkdown(`▸ \`${prop.name}\` · \`${prop.type}\`${required}${defaultVal}  \n`);
         md.appendMarkdown(`&nbsp;&nbsp;${prop.description}\n\n`);
       }
@@ -55,14 +55,14 @@ export class HoverProvider implements vscode.HoverProvider {
 
     const children = this.registry.getChildren(component.name);
     if (children.length > 0) {
-      md.appendMarkdown('**Children**\n\n');
+      md.appendMarkdown("**Children**\n\n");
       for (const child of children) {
         md.appendMarkdown(`▸ \`<${child.name}>\` ${child.description}\n\n`);
       }
     }
 
-    md.appendMarkdown('**Usage**\n\n');
-    md.appendCodeblock(this.buildUsageMdx(component), 'mdx');
+    md.appendMarkdown("**Usage**\n\n");
+    md.appendCodeblock(this.buildUsageMdx(component), "mdx");
 
     return md;
   }
@@ -72,8 +72,8 @@ export class HoverProvider implements vscode.HoverProvider {
     if (children.length > 0) {
       const childLines = children.map((child) => {
         const childProps = child.props.filter((p) => p.required);
-        const propsStr = childProps.map((p) => `${p.name}='...'`).join(' ');
-        return `  <${child.name}${propsStr ? ` ${propsStr}` : ''}>\n    ...\n  </${child.name}>`;
+        const propsStr = childProps.map((p) => `${p.name}='...'`).join(" ");
+        return `  <${child.name}${propsStr ? ` ${propsStr}` : ""}>\n    ...\n  </${child.name}>`;
       });
 
       const ownProps = component.props.filter((p) => p.required);
@@ -81,9 +81,9 @@ export class HoverProvider implements vscode.HoverProvider {
       const propParts: Array<string> = [];
       for (const p of ownProps) propParts.push(`${p.name}='...'`);
       if (firstEnum?.values) propParts.push(`${firstEnum.name}='${firstEnum.values[0]}'`);
-      const propsStr = propParts.length > 0 ? ` ${propParts.join(' ')}` : '';
+      const propsStr = propParts.length > 0 ? ` ${propParts.join(" ")}` : "";
 
-      return `<${component.name}${propsStr}>\n${childLines.join('\n')}\n</${component.name}>`;
+      return `<${component.name}${propsStr}>\n${childLines.join("\n")}\n</${component.name}>`;
     }
 
     if (component.parent) {
@@ -92,7 +92,7 @@ export class HoverProvider implements vscode.HoverProvider {
       const propParts: Array<string> = [];
       for (const p of ownProps) propParts.push(`${p.name}='...'`);
       if (firstEnum?.values) propParts.push(`${firstEnum.name}='${firstEnum.values[0]}'`);
-      const propsStr = propParts.length > 0 ? ` ${propParts.join(' ')}` : '';
+      const propsStr = propParts.length > 0 ? ` ${propParts.join(" ")}` : "";
 
       return `<${component.parent}>\n  <${component.name}${propsStr}>\n    Content goes here\n  </${component.name}>\n</${component.parent}>`;
     }
@@ -108,7 +108,7 @@ export class HoverProvider implements vscode.HoverProvider {
       propParts.push(`${firstEnumProp.name}='${firstEnumProp.values[0]}'`);
     }
 
-    const propsStr = propParts.length > 0 ? ` ${propParts.join(' ')}` : '';
+    const propsStr = propParts.length > 0 ? ` ${propParts.join(" ")}` : "";
 
     return component.selfClosing
       ? `<${component.name}${propsStr} />`

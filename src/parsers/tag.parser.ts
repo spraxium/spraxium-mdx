@@ -1,13 +1,13 @@
-import type { ComponentRegistry } from '../registry';
-import type { TagMatch, PropMatch } from './types';
-import { sanitizeAttributes } from './utils';
+import type { ComponentRegistry } from "../registry";
+import type { PropMatch, TagMatch } from "./types";
+import { sanitizeAttributes } from "./utils";
 
 export class TagParser {
   private readonly tagRe: RegExp;
   private readonly propRe = /(?:^|[\s\r\n])([A-Za-z_][\w-]*)\s*(?==|(?=[\s\r\n/>]))/g;
 
   constructor(registry: ComponentRegistry) {
-    this.tagRe = new RegExp(`<(${registry.names.join('|')})\\b([\\s\\S]*?)>`, 'g');
+    this.tagRe = new RegExp(`<(${registry.names.join("|")})\\b([\\s\\S]*?)>`, "g");
   }
 
   findTags(text: string): Array<TagMatch> {
@@ -19,7 +19,7 @@ export class TagParser {
       results.push({
         componentName: match[1],
         tagIndex: match.index,
-        attrsRaw: match[2] ?? '',
+        attrsRaw: match[2] ?? "",
         fullMatch: match[0],
       });
     }
@@ -52,4 +52,3 @@ export class TagParser {
     return results;
   }
 }
-

@@ -1,5 +1,5 @@
-﻿import type { ComponentDefinition, PropDefinition } from './types';
-import { DEFINITIONS } from './constants';
+﻿import { DEFINITIONS } from "./constants";
+import type { ComponentDefinition, PropDefinition } from "./types";
 
 export class ComponentRegistry {
   private readonly byName: ReadonlyMap<string, ComponentDefinition>;
@@ -10,7 +10,7 @@ export class ComponentRegistry {
   constructor(definitions: ReadonlyArray<ComponentDefinition> = DEFINITIONS) {
     this.byName = new Map(definitions.map((d) => [d.name, d]));
     this.nameList = definitions.map((d) => d.name);
-    this.namePattern = new RegExp(`\\b(${this.nameList.join('|')})\\b`);
+    this.namePattern = new RegExp(`\\b(${this.nameList.join("|")})\\b`);
 
     const childMap = new Map<string, Array<ComponentDefinition>>();
     for (const def of definitions) {
@@ -62,4 +62,3 @@ export class ComponentRegistry {
     return !!def && ((def.children?.length ?? 0) > 0 || !!def.parent);
   }
 }
-

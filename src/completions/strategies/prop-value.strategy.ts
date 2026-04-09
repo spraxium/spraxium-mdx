@@ -1,15 +1,15 @@
-import * as vscode from 'vscode';
-import type { ComponentRegistry } from '../../registry';
-import type { CompletionStrategy } from '../types';
+import * as vscode from "vscode";
+import type { ComponentRegistry } from "../../registry";
+import type { CompletionStrategy } from "../types";
 
 export class PropValueStrategy implements CompletionStrategy {
   private readonly insideTagRe: RegExp;
   private readonly propValueRe: RegExp;
 
   constructor(private readonly registry: ComponentRegistry) {
-    const pattern = registry.names.join('|');
+    const pattern = registry.names.join("|");
     this.insideTagRe = new RegExp(`<(${pattern})[^<>]*$`);
-    this.propValueRe = new RegExp(`<(?:${pattern})[^<>]*\\s(\\w+)=['"]([^'"]*)\$`);
+    this.propValueRe = new RegExp(`<(?:${pattern})[^<>]*\\s(\\w+)=['"]([^'"]*)$`);
   }
 
   provide(
@@ -33,7 +33,7 @@ export class PropValueStrategy implements CompletionStrategy {
     if (!prop?.values) return null;
 
     const beforeMatch = before.match(/\b\w+=['"]([^'"]*)$/);
-    const valueFragment = beforeMatch?.[1] ?? propValueMatch[2] ?? '';
+    const valueFragment = beforeMatch?.[1] ?? propValueMatch[2] ?? "";
     const replaceRange = new vscode.Range(
       new vscode.Position(position.line, position.character - valueFragment.length),
       position
@@ -43,7 +43,7 @@ export class PropValueStrategy implements CompletionStrategy {
       const item = new vscode.CompletionItem(value, vscode.CompletionItemKind.EnumMember);
       item.detail = `${componentName}.${propName}`;
       if (prop.default === value) {
-        item.detail += ' (default)';
+        item.detail += " (default)";
         item.preselect = true;
       }
       item.range = replaceRange;

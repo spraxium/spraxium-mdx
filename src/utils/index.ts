@@ -1,1 +1,1 @@
-export { applyTabWidth } from './tab-width.utils';
+export { applyTabWidth } from "./tab-width.utils";

@@ -1,1 +1,1 @@
-export type { PropDefinition, ComponentDefinition } from './component.types';
+export type { ComponentDefinition, PropDefinition } from "./component.types";

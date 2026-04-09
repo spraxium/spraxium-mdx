@@ -1,7 +1,7 @@
-import * as path from 'node:path';
-import * as vscode from 'vscode';
-import { createDiagnostic, fieldRange } from '../utils';
-import type { DiagnosticRule, RuleContext, RuleResult } from '../types';
+import * as path from "node:path";
+import * as vscode from "vscode";
+import type { DiagnosticRule, RuleContext, RuleResult } from "../types";
+import { createDiagnostic, fieldRange } from "../utils";
 
 export class DuplicateTitleRule implements DiagnosticRule {
   private readonly titleIndex = new Map<string, Set<string>>();
@@ -14,7 +14,7 @@ export class DuplicateTitleRule implements DiagnosticRule {
     const diagnostics: Array<vscode.Diagnostic> = [];
     const peersToRevalidate: Array<string> = [];
     const { fields, fieldLines, startLine, endLine } = frontmatter;
-    const config = vscode.workspace.getConfiguration('spraxium.lint');
+    const config = vscode.workspace.getConfiguration("spraxium.lint");
     const previousTitleKey = this.titleByUri.get(uriStr);
     const previousPeers = previousTitleKey
       ? [...(this.titleIndex.get(previousTitleKey) ?? new Set<string>())].filter(
@@ -30,10 +30,10 @@ export class DuplicateTitleRule implements DiagnosticRule {
       }
     }
 
-    const duplicateTitlesEnabled = config.get<boolean>('duplicateTitles', true);
+    const duplicateTitlesEnabled = config.get<boolean>("duplicateTitles", true);
 
     const titleVal = (fields as Record<string, unknown>).title;
-    const title = typeof titleVal === 'string' ? titleVal : null;
+    const title = typeof titleVal === "string" ? titleVal : null;
     const titleKey = title?.toLowerCase();
 
     if (titleKey && title) {
@@ -53,10 +53,10 @@ export class DuplicateTitleRule implements DiagnosticRule {
           });
           diagnostics.push(
             createDiagnostic(
-              fieldRange(lines, fieldLines, startLine, endLine, 'title'),
-              `Title '${title}' is already used in: ${names.join(', ')}. Set \`spraxium.lint.duplicateTitles\` to \`false\` to disable this check.`,
+              fieldRange(lines, fieldLines, startLine, endLine, "title"),
+              `Title '${title}' is already used in: ${names.join(", ")}. Set \`spraxium.lint.duplicateTitles\` to \`false\` to disable this check.`,
               vscode.DiagnosticSeverity.Warning,
-              'duplicate-title'
+              "duplicate-title"
             )
           );
         }

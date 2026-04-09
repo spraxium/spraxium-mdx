@@ -1,9 +1,9 @@
-import * as vscode from 'vscode';
-import { resolveDocType, FrontmatterParser } from '../parsers';
-import type { DiagnosticRule, RuleContext } from './types';
+import * as vscode from "vscode";
+import { FrontmatterParser, resolveDocType } from "../parsers";
+import type { DiagnosticRule, RuleContext } from "./types";
 
 export class DiagnosticsProvider {
-  private static readonly SOURCE = 'spraxium-mdx';
+  private static readonly SOURCE = "spraxium-mdx";
 
   private readonly collection: vscode.DiagnosticCollection;
   private readonly debounceTimers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -67,7 +67,7 @@ export class DiagnosticsProvider {
   }
 
   private async scanWorkspace(): Promise<void> {
-    const uris = await vscode.workspace.findFiles('**/*.mdx', '**/node_modules/**');
+    const uris = await vscode.workspace.findFiles("**/*.mdx", "**/node_modules/**");
     for (const uri of uris) {
       try {
         const doc = await vscode.workspace.openTextDocument(uri);
@@ -148,8 +148,8 @@ export class DiagnosticsProvider {
   }
 
   private isRelevant(doc: vscode.TextDocument | { uri: vscode.Uri }): boolean {
-    if (doc.uri.scheme !== 'file') return false;
-    return doc.uri.fsPath.toLowerCase().endsWith('.mdx');
+    if (doc.uri.scheme !== "file") return false;
+    return doc.uri.fsPath.toLowerCase().endsWith(".mdx");
   }
 
   dispose(): void {

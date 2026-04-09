@@ -1,1 +1,1 @@
-export { DEFINITIONS } from './component.definitions';
+export { DEFINITIONS } from "./component.definitions";

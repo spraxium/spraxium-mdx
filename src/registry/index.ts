@@ -1,2 +1,2 @@
-export { ComponentRegistry } from './component.registry';
-export type { ComponentDefinition, PropDefinition } from './types';
+export { ComponentRegistry } from "./component.registry";
+export type { ComponentDefinition, PropDefinition } from "./types";
