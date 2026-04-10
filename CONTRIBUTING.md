@@ -48,18 +48,18 @@ snippets/
 
 ### Commit Types
 
-| Type       | When to use                                              |
-| ---------- | -------------------------------------------------------- |
-| `feat`     | New feature or capability                                |
-| `fix`      | Bug fix                                                  |
-| `docs`     | Documentation changes only                              |
-| `style`    | Formatting, whitespace, no logic change                  |
-| `refactor` | Code restructuring without adding features or fixing bugs |
-| `perf`     | Performance improvement                                  |
-| `test`     | Adding or updating tests                                 |
-| `chore`    | Tooling, dependencies, build config                      |
-| `ci`       | CI/CD pipeline changes                                   |
-| `revert`   | Reverts a previous commit                                |
+| Type           | When to use                                               |
+| -------------- | --------------------------------------------------------- |
+| ✨ `feat`      | New feature or capability                                 |
+| 🐛 `fix`       | Bug fix                                                   |
+| 📝 `docs`      | Documentation changes only                                |
+| 🎨 `style`     | Formatting, whitespace, no logic change                   |
+| ♻️ `refactor`  | Code restructuring without adding features or fixing bugs |
+| ⚡ `perf`      | Performance improvement                                   |
+| ✅ `test`      | Adding or updating tests                                  |
+| 🔧 `chore`     | Tooling, dependencies, build config                       |
+| 👷 `ci`        | CI/CD pipeline changes                                    |
+| ⏪ `revert`    | Reverts a previous commit                                 |
 
 Examples: `feat(completions): add prop value suggestions`, `fix(grammar): correct close tag scope`
 
