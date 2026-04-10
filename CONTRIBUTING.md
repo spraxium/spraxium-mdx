@@ -42,9 +42,26 @@ snippets/
 
 - **TypeScript**: strict mode, no `any`, prefer `Array<T>` over `T[]`
 - **Formatting**: handled by [Biome](https://biomejs.dev/), run `pnpm biome check` before committing
-- **Commits**: follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, etc.)
+- **Commits**: follow [Conventional Commits](https://www.conventionalcommits.org/) (see table below)
 - **Exports**: every folder with multiple files must expose a barrel `index.ts`
 - **Comments**: only add comments when they explain *why*, not *what*
+
+### Commit Types
+
+| Type       | When to use                                              |
+| ---------- | -------------------------------------------------------- |
+| `feat`     | New feature or capability                                |
+| `fix`      | Bug fix                                                  |
+| `docs`     | Documentation changes only                              |
+| `style`    | Formatting, whitespace, no logic change                  |
+| `refactor` | Code restructuring without adding features or fixing bugs |
+| `perf`     | Performance improvement                                  |
+| `test`     | Adding or updating tests                                 |
+| `chore`    | Tooling, dependencies, build config                      |
+| `ci`       | CI/CD pipeline changes                                   |
+| `revert`   | Reverts a previous commit                                |
+
+Examples: `feat(completions): add prop value suggestions`, `fix(grammar): correct close tag scope`
 
 ## Submitting Changes
 
