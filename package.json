@@ -40,38 +40,38 @@
         "[*]": {
           "textMateRules": [
             {
-              "scope": "spraxium.component.name",
+              "scope": "spraxium.tag spraxium.component.name",
               "settings": {
                 "foreground": "#4EC9B0",
                 "fontStyle": ""
               }
             },
             {
-              "scope": "spraxium.punctuation.tag.open",
+              "scope": "spraxium.tag spraxium.punctuation.tag.open",
               "settings": {
                 "foreground": "#808080"
               }
             },
             {
-              "scope": "spraxium.punctuation.tag.close",
+              "scope": "spraxium.tag spraxium.punctuation.tag.close",
               "settings": {
                 "foreground": "#808080"
               }
             },
             {
-              "scope": "spraxium.attribute.name",
+              "scope": "spraxium.tag spraxium.attribute.name",
               "settings": {
                 "foreground": "#9CDCFE"
               }
             },
             {
-              "scope": "spraxium.attribute.operator",
+              "scope": "spraxium.tag spraxium.attribute.operator",
               "settings": {
                 "foreground": "#808080"
               }
             },
             {
-              "scope": "spraxium.attribute.value",
+              "scope": "spraxium.tag spraxium.attribute.value",
               "settings": {
                 "foreground": "#CE9178"
               }

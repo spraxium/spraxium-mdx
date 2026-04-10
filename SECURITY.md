@@ -7,7 +7,6 @@ Only the latest published release of Spraxium MDX receives security fixes. The e
 | Version | Supported |
 | ------- | --------- |
 | 1.x     | Yes       |
-| < 1.0   | No        |
 
 ## Reporting a Vulnerability
 
