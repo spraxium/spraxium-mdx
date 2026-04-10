@@ -23,25 +23,25 @@ Press `F5` in VS Code to launch the Extension Development Host.
 
 ```
 src/
-  extension.ts              — activation entry point
-  constants/                — shared constants (MDX_SELECTOR, etc.)
-  utils/                    — shared utilities (tab-width, etc.)
-  completions/              — autocomplete provider and strategies
-  diagnostics/              — diagnostic rules and provider
-  hovers/                   — hover documentation provider
-  parsers/                  — MDX tag and frontmatter parsers
-  registry/                 — component registry and type definitions
+  extension.ts              - activation entry point
+  constants/                - shared constants (MDX_SELECTOR, etc.)
+  utils/                    - shared utilities (tab-width, etc.)
+  completions/              - autocomplete provider and strategies
+  diagnostics/              - diagnostic rules and provider
+  hovers/                   - hover documentation provider
+  parsers/                  - MDX tag and frontmatter parsers
+  registry/                 - component registry and type definitions
 syntaxes/
-  spraxium-mdx.tmGrammar.json — TextMate grammar injection
-  mdx.tmGrammar.json          — base MDX grammar
+  spraxium-mdx.tmGrammar.json - TextMate grammar injection
+  mdx.tmGrammar.json          - base MDX grammar
 snippets/
-  spraxium-mdx.code-snippets  — MDX component snippets
+  spraxium-mdx.code-snippets  - MDX component snippets
 ```
 
 ## Conventions
 
 - **TypeScript**: strict mode, no `any`, prefer `Array<T>` over `T[]`
-- **Formatting**: handled by [Biome](https://biomejs.dev/) — run `pnpm biome check` before committing
+- **Formatting**: handled by [Biome](https://biomejs.dev/), run `pnpm biome check` before committing
 - **Commits**: follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, etc.)
 - **Exports**: every folder with multiple files must expose a barrel `index.ts`
 - **Comments**: only add comments when they explain *why*, not *what*
