@@ -4,112 +4,56 @@
   ## Spraxium MDX
 </div>
 
-VS Code extension with syntax highlighting, autocomplete, hover docs, and diagnostics for Spraxium MDX components.
-
-Provides syntax highlighting, autocomplete, hover documentation, diagnostics, and snippets for **21 custom MDX components** used throughout the Spraxium documentation.
+VS Code extension with syntax highlighting, autocomplete, hover docs, and diagnostics for **22 Spraxium MDX components**.
 
 ## Features
 
-### Syntax Highlighting
+**Syntax Highlighting** — component names, prop names, string values, and frontmatter keys are each given a distinct color in any `.mdx` or `.md` file.
 
-Injects a TextMate grammar into MDX files that highlights:
+**Autocomplete** — type `<` to insert any component with a full snippet. Inside a tag, get prop name suggestions (required first) and enum value completions inside quoted props.
 
-- **Component names** (`Callout`, `Banner`, `Image`, `Video`, `CodeTabs`, `CodeBlock`, `Steps`, `Step`, `Tabs`, `Tab`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Table`, `TableHead`, `TableBody`, `TableRow`, `TableCell`, `FolderStructure`, `Folder`, `File`) with a distinct color using the `support.class.component.spraxium` scope
-- **Prop names** via `entity.other.attribute-name.spraxium`
-- **Enum prop values** (`info`, `success`, `warning`, `youtube`, `vimeo`, `video`, `default`, `outlined`, `elevated`, `striped`, `compact`, `left`, `center`, `right`) via `support.constant.property-value.spraxium`
-- **String prop values** via `string.quoted.double.spraxium`
-- **Frontmatter keys** (`title`, `summary`, `version`, `date`, `banner`, `tags`, `published`, `description`, `order`) via `support.type.property-name.frontmatter.spraxium`
+**Hover Documentation** — hover over a component name to see its description, full props list, and a usage snippet.
 
-### Autocomplete
+**Diagnostics** — real-time linting for missing/malformed frontmatter, required field checks, unknown props, duplicate titles, and duplicate `order` values across guides.
 
-Triggered by `<`, space, or `"` in any `.mdx` or `.md` file:
-
-1. **Component names**: type `<` to see all 21 components with full snippet insertion
-2. **Prop names**: inside a component tag, get suggestions for all props not yet used (required props sorted first)
-3. **Enum values**: inside `tone="`, `type="`, `variant="`, or `align="`, get the valid string union choices
-
-### Hover Documentation
-
-Hover over any component name inside a JSX tag to see:
-
-- Component description
-- Full props list (name, type, default, description)
-- Children info for compound components
-- Usage code snippet
-
-### Diagnostics
-
-Real-time linting for MDX files:
-
-- **Missing frontmatter**: error if `---` block is absent
-- **Unclosed frontmatter**: error if closing `---` is missing
-- **Required fields**: checks guide (`title`, `description`, `order`) and changelog (`title`, `summary`, `version`, `date`, `published`) fields
-- **Duplicate titles**: warns when two MDX files share the same title
-- **Duplicate order**: warns when guides in the same section share an `order` value
-- **Unknown props**: error for props not defined on a component
-
-### Code Snippets
-
-| Prefix | Description |
-|--------|-------------|
-| `callout` / `sx-callout` | Callout with tone choice |
-| `callout-info` | Callout, info tone |
-| `callout-success` | Callout, success tone |
-| `callout-warning` | Callout, warning tone |
-| `banner` / `sx-banner` | Banner image |
-| `image` / `sx-image` | Image screenshot |
-| `video` / `sx-video` | Video YouTube embed |
-| `video-vimeo` | Video Vimeo embed |
-| `video-raw` | Video raw HTML5 video |
-| `steps` / `sx-steps` | Step-by-step guide |
-| `step` / `sx-step` | Single step |
-| `tabs` / `sx-tabs` | Tabbed content switcher |
-| `tab` / `sx-tab` | Single tab panel |
-| `card` / `sx-card` | Content card |
-| `card-minimal` / `sx-card-min` | Card without footer |
-| `table` / `sx-table` | Data table |
-| `table-row` / `sx-table-row` | Table row |
-| `table-head` / `sx-table-head` | Table header row |
-| `folder-structure` / `sx-folder-structure` | File tree (JSX mode) |
-| `folder-structure-str` | File tree (string mode) |
-| `sx-folder` / `folder` | Folder node |
-| `sx-file` / `file` | File node |
-| `code-tabs` / `sx-code-tabs` | Tabbed code blocks |
-| `codeblock` / `sx-codeblock` | Fenced code block |
-| `codeblock-explicit` | CodeBlock with explicit props |
-| `frontmatter-changelog` | Changelog frontmatter |
-| `frontmatter-guide` | Guide frontmatter |
+**Snippets** — prefixed with `sx-` for all 22 components plus changelog and guide frontmatter templates.
 
 ## Components
 
-### Media
+### Content
 
 | Component | Props | Description |
 |-----------|-------|-------------|
-| `<Callout>` | `tone`, `title` | Informational callout box |
+| `<Callout>` | `tone`, `title` | Info/success/warning callout box |
 | `<Banner>` | `src`\*, `alt`, `caption`, `maxWidth`, `maxHeight` | Full-width hero image |
-| `<Image>` | `src`\*, `alt`, `caption` | Documentation screenshot |
-| `<Video>` | `type`, `id`, `src`, `title`, `caption` | YouTube/Vimeo/video embed |
+| `<Image>` | `src`\*, `alt`, `caption` | Inline documentation screenshot |
+| `<Video>` | `type`, `id`, `src`, `title`, `caption` | YouTube / Vimeo / raw video embed |
+| `<Dropdown>` | `title`\* | Collapsible disclosure section |
 
 ### Code
 
 | Component | Props | Description |
 |-----------|-------|-------------|
 | `<CodeTabs>` | `defaultIndex` | Tabbed code block switcher |
-| `<CodeBlock>` | `code`, `language`, `filename` | Highlighted code with header |
+| `<CodeBlock>` | `code`, `language`, `filename` | Highlighted code block with header |
 
-### Layout
+### Navigation
 
 | Component | Props | Description |
 |-----------|-------|-------------|
-| `<Steps>` | | Numbered step container |
-| `<Step>` | `title`\* | Single step |
+| `<Steps>` | | Numbered step-by-step container |
+| `<Step>` | `title`\* | Single step inside `<Steps>` |
 | `<Tabs>` | `defaultIndex` | Content tab switcher |
-| `<Tab>` | `label`\*, `language` | Single tab panel |
-| `<Card>` | `variant` | Content card |
-| `<CardHeader>` | | Card header |
-| `<CardBody>` | | Card body |
-| `<CardFooter>` | | Card footer |
+| `<Tab>` | `label`\*, `language` | Single panel inside `<Tabs>` or `<CodeTabs>` |
+
+### Cards
+
+| Component | Props | Description |
+|-----------|-------|-------------|
+| `<Card>` | `variant` | Bordered content card |
+| `<CardHeader>` | | Card header section |
+| `<CardBody>` | | Card body section |
+| `<CardFooter>` | | Card footer section |
 
 ### Data
 
@@ -131,17 +75,14 @@ Real-time linting for MDX files:
 
 \* = required
 
-## Installation (local development)
+## Installation
 
-```bash
-cd vscode-extension
-npm install
-npm run compile
-```
+The extension is available on the [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=spraxium.spraxium-mdx).
 
-Press `F5` to launch an Extension Development Host, or package with `vsce package` and install the `.vsix`.
+For local development, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Requirements
 
 - VS Code `^1.90.0`
-- The [MDX extension](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx) (optional but recommended for full MDX language support)
+- [MDX extension](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx) (optional, recommended for full MDX language support)
+
