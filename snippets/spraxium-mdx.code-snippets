@@ -451,6 +451,21 @@
       "$0"
     ]
   },
+  "Spraxium Dropdown": {
+    "prefix": [
+      "dropdown",
+      "sx-dropdown"
+    ],
+    "scope": "mdx,markdown",
+    "description": "Spraxium Dropdown: collapsible disclosure section",
+    "body": [
+      "<Dropdown title=\"${1:Section title}\">",
+      "  ${2:Your content here}",
+      "</Dropdown>",
+      "",
+      "$0"
+    ]
+  },
   "Spraxium CodeBlock (explicit)": {
     "prefix": [
       "codeblock-explicit",

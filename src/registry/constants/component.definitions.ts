@@ -400,6 +400,22 @@ export const DEFINITIONS: ReadonlyArray<ComponentDefinition> = [
   },
 
   {
+    name: "Dropdown",
+    description:
+      "Collapsible section using the native `<details>` element. Users click the header to expand or collapse the content. Zero JavaScript required beyond the HTML primitive.",
+    selfClosing: false,
+    snippet: '<Dropdown title="${1:Section title}">\n  ${2:Your content here}\n</Dropdown>',
+    props: [
+      {
+        name: "title",
+        type: "string",
+        description: "The visible label shown on the collapsed header.",
+        required: true,
+      },
+    ],
+  },
+
+  {
     name: "CodeBlock",
     description:
       "Standalone highlighted code block with a filename header and copy button. Fenced code blocks in MDX are automatically rendered as `<CodeBlock>` via the `pre` override. Use `<CodeBlock>` directly only when you need to set explicit `code`, `language`, or `filename` props.",

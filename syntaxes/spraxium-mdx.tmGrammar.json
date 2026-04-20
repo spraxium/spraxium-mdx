@@ -10,7 +10,7 @@
   "repository": {
     "spraxium-open-tag": {
       "name": "spraxium.tag",
-      "begin": "(<)(Callout|Banner|Image|Video|Steps|Step|Tabs|Tab|Card|CardHeader|CardBody|CardFooter|Table|TableHead|TableBody|TableRow|TableCell|FolderStructure|Folder|File|CodeTabs|CodeBlock)(?=[\\s/>])",
+      "begin": "(<)(Callout|Banner|Image|Video|Steps|Step|Tabs|Tab|Card|CardHeader|CardBody|CardFooter|Table|TableHead|TableBody|TableRow|TableCell|FolderStructure|Folder|File|CodeTabs|CodeBlock|Dropdown)(?=[\\s/>])",
       "beginCaptures": {
         "1": { "name": "spraxium.punctuation.tag.open" },
         "2": { "name": "spraxium.component.name" }
@@ -27,7 +27,7 @@
     },
     "spraxium-close-tag": {
       "name": "spraxium.tag",
-      "match": "(</)(Callout|Banner|Image|Video|Steps|Step|Tabs|Tab|Card|CardHeader|CardBody|CardFooter|Table|TableHead|TableBody|TableRow|TableCell|FolderStructure|Folder|File|CodeTabs|CodeBlock)(>)",
+      "match": "(</)(Callout|Banner|Image|Video|Steps|Step|Tabs|Tab|Card|CardHeader|CardBody|CardFooter|Table|TableHead|TableBody|TableRow|TableCell|FolderStructure|Folder|File|CodeTabs|CodeBlock|Dropdown)(>)",
       "captures": {
         "1": { "name": "spraxium.punctuation.tag.open" },
         "2": { "name": "spraxium.component.name" },
