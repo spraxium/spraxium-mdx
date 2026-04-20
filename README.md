@@ -1,5 +1,5 @@
 <div align="center">
-  <img src=".github/assets/logo.png" alt="Spraxium MDX" width="200" />
+  <img src="assets/logo.png" alt="Spraxium MDX" width="200" />
 
   ## Spraxium MDX
 </div>
