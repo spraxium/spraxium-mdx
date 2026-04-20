@@ -12,6 +12,7 @@ import {
   DuplicateTitleRule,
   FrontmatterFieldsRule,
   FrontmatterPresenceRule,
+  UnclosedTagRule,
   UnknownPropRule,
 } from "./diagnostics/rules";
 import { HoverProvider } from "./hovers";
@@ -37,6 +38,7 @@ export function activate(context: vscode.ExtensionContext): void {
       new DuplicateTitleRule(),
       new DuplicateOrderRule(),
       new UnknownPropRule(tagParser, registry),
+      new UnclosedTagRule(tagParser, registry),
     ],
     frontmatterParser
   );

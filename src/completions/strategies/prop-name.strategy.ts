@@ -54,8 +54,9 @@ export class PropNameStrategy implements CompletionStrategy {
         );
         item.sortText = prop.required ? `0_${prop.name}` : `1_${prop.name}`;
 
+        const isBoolean = prop.type === "boolean" && !prop.values && prop.default === undefined;
         const initialValue = prop.default ?? prop.values?.[0] ?? "";
-        item.insertText = `${prop.name}='${initialValue}'`;
+        item.insertText = isBoolean ? prop.name : `${prop.name}='${initialValue}'`;
 
         item.range = replaceRange;
 
